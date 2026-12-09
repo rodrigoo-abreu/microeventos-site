@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MicroEventos – Guimarães, agora e ainda hoje</title>
+<meta name="description" content="O que está a acontecer em Guimarães, agora e ainda hoje.">
+<meta property="og:title" content="MicroEventos">
+<meta property="og:description" content="O que está a acontecer em Guimarães, agora e ainda hoje.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF6EF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --verde: #0B5E4F;
+    --verde-escuro: #08463B;
+    --verde-claro: #E3F0EC;
+    --fundo: #FAF6EF;
+    --superficie: #FFFFFF;
+    --areia: #F1EBE0;
+    --texto: #1F1B16;
+    --suave: #5C554C;
+    --linha: #E6DFD3;
+    --coral: #E4572E;
+    --coral-claro: #FDE8E1;
+    --coral-texto: #9A2F12;
+    --coral-forte: #B93D1C;
+    --raio: 18px;
+    --sombra: 0 1px 2px rgba(31, 27, 22, 0.05), 0 6px 18px rgba(31, 27, 22, 0.06);
+    --f-titulo: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --f-texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; font-family: var(--f-texto); font-size: 16px; line-height: 1.5;
+    color: var(--texto); background: var(--fundo);
+  }
+  a { color: var(--verde-escuro); }
+  :focus-visible { outline: 3px solid #F2B705; outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--f-titulo); letter-spacing: -0.01em; }
+  .contentor { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- Cabeçalho ---------- */
+  .topo { padding: 18px 0 6px; }
+  .topo-linha { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .marca { margin: 0; font-size: 28px; line-height: 1.05; font-weight: 800; color: var(--verde); }
+  .lema { margin: 6px 0 0; color: var(--suave); font-size: 16px; line-height: 1.35; max-width: 32ch; }
+  .topo-data { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .data-hoje { font-weight: 700; }
+  .atualizado { color: var(--suave); font-size: 16px; }
+  .btn-icone {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--linha); background: var(--superficie); color: var(--verde); cursor: pointer;
+  }
+  .btn-icone:hover { background: var(--verde-claro); }
+  .btn-icone svg { width: 22px; height: 22px; }
+  .btn-icone[aria-busy="true"] svg { animation: girar 0.9s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  /* ---------- Barra fixa: Hoje/Amanhã + filtros ---------- */
+  .barra {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250, 246, 239, 0.94);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--linha);
+  }
+  .segmentado { display: flex; gap: 4px; padding: 4px; margin-top: 10px; background: var(--areia); border-radius: 999px; }
+  .dia {
+    flex: 1 1 0; min-height: 44px; border: 0; border-radius: 999px; background: transparent;
+    color: var(--suave); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .dia[aria-pressed="true"] { background: var(--superficie); color: var(--verde-escuro); box-shadow: 0 1px 4px rgba(31, 27, 22, 0.14); }
+  .filtros {
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px 12px; margin: 0 -16px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .filtros::-webkit-scrollbar { display: none; }
+  .filtro {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+    min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
+    border: 1px solid var(--linha); background: var(--superficie); color: var(--texto);
+    font: inherit; font-size: 16px; cursor: pointer; white-space: nowrap;
+  }
+  .filtro svg { width: 18px; height: 18px; color: var(--verde); }
+  .filtro:hover { border-color: #CFC5B5; }
+  .filtro[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 600; }
+  .filtro[aria-pressed="true"] svg { color: #fff; }
+  @media (min-width: 760px) {
+    .filtros { flex-wrap: wrap; overflow: visible; margin: 0; padding: 10px 0 12px; }
+  }
+
+  /* ---------- Avisos ---------- */
+  .aviso {
+    margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; font-size: 16px;
+    background: var(--coral-claro); color: var(--coral-texto); border: 1px solid #F6C7B8;
+  }
+  .aviso[hidden] { display: none; }
+
+  /* ---------- Secções ---------- */
+  .seccao { margin: 26px 0 8px; }
+  .seccao[hidden] { display: none; }
+  .seccao-titulo { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; }
+  .seccao-sub { margin: 2px 0 14px; color: var(--suave); }
+  .ponto { position: relative; flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); }
+  .ponto::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--coral);
+    animation: pulsar 1.8s ease-out infinite;
+  }
+  @keyframes pulsar { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(2.8); opacity: 0; } }
+
+  .lista { display: grid; gap: 12px; }
+  .carrossel {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -16px; padding: 2px 16px 14px; scroll-padding: 0 16px; scrollbar-width: none;
+  }
+  .carrossel::-webkit-scrollbar { display: none; }
+  .carrossel > .cartao { flex: 0 0 min(84%, 340px); scroll-snap-align: start; }
+
+  /* ---------- Cartões ---------- */
+  .cartao {
+    background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio);
+    box-shadow: var(--sombra); overflow: hidden;
+  }
+  .media { position: relative; overflow: hidden; background: var(--areia); }
+  .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .substituta {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    color: rgba(255, 255, 255, 0.92);
+    background-image: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.16), transparent 60%);
+  }
+  .substituta svg { width: 42%; max-width: 60px; height: auto; }
+
+  /* Cartão largo (carrossel do "Agora") */
+  .cartao--destaque { display: flex; flex-direction: column; }
+  .cartao--destaque .media { aspect-ratio: 16 / 9; width: 100%; }
+  .cartao--destaque .corpo { padding: 12px 14px 0; }
+  .cartao--destaque .extra { padding: 0 14px; }
+  .cartao--destaque .acoes { padding: 0 14px 14px; margin-top: auto; }
+  .estado-agora {
+    position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px; font-size: 16px; font-weight: 600;
+    background: var(--coral-claro); color: var(--coral-texto); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Cartão compacto (listas) */
+  .cartao--lista { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px 14px; padding: 12px; }
+  .cartao--lista .media { width: 96px; aspect-ratio: 1 / 1; border-radius: 12px; align-self: start; }
+  .cartao--lista .extra, .cartao--lista .acoes { grid-column: 1 / -1; }
+  .cartao--lista .etiquetas { margin-top: 0; }
+  .etiquetas + .desc { margin-top: 8px; }
+  .cartao--lista .acoes { margin-top: 0; }
+
+  .hora-linha { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .hora { font-family: var(--f-titulo); font-size: 21px; font-weight: 800; color: var(--verde-escuro); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .hora-fim { color: var(--suave); }
+  .cartao h3 { margin: 2px 0 2px; font-size: 19px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+  .local { margin: 0; display: flex; gap: 5px; align-items: flex-start; color: var(--suave); }
+  .local svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 4px; }
+
+  .etiquetas { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .etq { padding: 1px 10px; border-radius: 999px; background: var(--areia); color: var(--texto); font-size: 16px; line-height: 1.65; }
+  .etq--preco { background: var(--verde-claro); color: var(--verde-escuro); font-weight: 600; }
+  .etq--cat { background: transparent; border: 1px solid var(--linha); color: var(--suave); }
+  .etq--iniciantes { background: #FFF1C2; color: #5E4500; }
+  .etq--esgotado { background: var(--coral-claro); color: var(--coral-texto); font-weight: 700; }
+
+  .extra { color: var(--suave); }
+  .desc {
+    margin: 2px 0 0; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .mais { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+  .mais a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+  .acoes { display: flex; gap: 8px; margin-top: 12px; }
+  .botao {
+    flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 12px; border-radius: 12px; white-space: nowrap;
+    font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .botao svg { width: 18px; height: 18px; }
+  .botao--sec { background: var(--superficie); border: 1.5px solid var(--linha); color: var(--verde-escuro); }
+  .botao--sec:hover { border-color: var(--verde); }
+  .botao--vou { background: var(--verde); border: 1.5px solid var(--verde); color: #fff; }
+  .botao--vou:hover { background: var(--verde-escuro); border-color: var(--verde-escuro); }
+  .botao--vou[aria-pressed="true"] { background: var(--verde-claro); border-color: var(--verde); color: var(--verde-escuro); }
+  .botao--vou.pop { animation: pop 0.35s ease; }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 100% { transform: scale(1); } }
+
+  /* ---------- Estados vazios ---------- */
+  .vazio {
+    display: flex; align-items: center; gap: 14px; margin: 0; padding: 16px;
+    border-radius: var(--raio); background: var(--superficie); border: 1px dashed #D3C9B8; color: var(--suave);
+  }
+  .vazio svg { flex: 0 0 auto; width: 34px; height: 34px; color: var(--verde); }
+
+  /* ---------- Subscrição ---------- */
+  .subscrever {
+    margin: 28px 0 8px; padding: 20px 18px; border-radius: var(--raio);
+    background: var(--coral-claro); border: 1px solid #F3C4B4;
+  }
+  .subscrever[hidden] { display: none; }
+  .subscrever h2 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; }
+  .subscrever .intro { margin: 6px 0 16px; }
+  .subscrever form[hidden], .sub-ok[hidden] { display: none; }
+  .rotulo-campo { display: block; margin-bottom: 6px; font-weight: 600; }
+  .campo-tel {
+    display: flex; align-items: stretch; overflow: hidden;
+    border: 1.5px solid #D8B3A6; border-radius: 12px; background: var(--superficie);
+  }
+  .campo-tel:focus-within { border-color: var(--verde); box-shadow: 0 0 0 3px #F2B705; }
+  .campo-tel.invalido { border-color: var(--coral-texto); }
+  .prefixo { display: flex; align-items: center; padding: 0 12px; background: var(--areia); color: var(--suave); font-weight: 600; }
+  .campo-tel input {
+    flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 0 12px; border: 0; outline: none;
+    background: transparent; color: var(--texto); font: inherit; font-size: 17px;
+  }
+  .consentimento { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; }
+  .consentimento input { flex: 0 0 auto; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--verde); }
+  .consentimento label { cursor: pointer; }
+  .nota-priv { margin: 8px 0 0 34px; }
+  .erro { margin: 6px 0 0; color: var(--coral-texto); font-weight: 600; }
+  .erro:empty { display: none; }
+  .botao--sub {
+    width: 100%; margin-top: 16px; min-height: 48px;
+    background: var(--coral-forte); border: 1.5px solid var(--coral-forte); color: #fff;
+  }
+  .botao--sub:hover { background: #9E3217; border-color: #9E3217; }
+  .botao--sub[disabled] { opacity: 0.7; cursor: default; }
+  .sub-ok { display: flex; align-items: flex-start; gap: 12px; }
+  .sub-ok svg { flex: 0 0 auto; width: 32px; height: 32px; color: var(--verde); }
+  .sub-ok p { margin: 0; }
+  .sub-ok strong { font-family: var(--f-titulo); font-size: 22px; display: block; }
+  .armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* Faixa fixa no fundo do ecrã */
+  .faixa {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); pointer-events: none;
+  }
+  .faixa[hidden] { display: none; }
+  .faixa button {
+    pointer-events: auto; display: inline-flex; align-items: center; gap: 8px;
+    min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--coral-forte); color: #fff; font: inherit; font-size: 16px; font-weight: 700;
+    box-shadow: 0 6px 20px rgba(31, 27, 22, 0.25); animation: subir 0.3s ease;
+  }
+  .faixa button:hover { background: #9E3217; }
+  .faixa svg { width: 20px; height: 20px; }
+  @keyframes subir { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* ---------- Rodapé ---------- */
+  .rodape { margin-top: 36px; padding: 20px 0 96px; border-top: 1px solid var(--linha); color: var(--suave); font-size: 16px; }
+  .rodape p { margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="contentor">
+    <div class="topo-linha">
+      <div>
+        <h1 class="marca">MicroEventos</h1>
+        <p class="lema">O que está a acontecer em Guimarães, agora e ainda hoje</p>
+      </div>
+      <button type="button" class="btn-icone" id="btn-atualizar" aria-label="Atualizar eventos" title="Atualizar eventos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
+    </div>
+    <p class="topo-data"><span class="data-hoje" id="hoje"></span><span class="atualizado" id="atualizado" aria-live="polite">A carregar eventos…</span></p>
+    <p class="aviso" id="aviso" role="status" hidden></p>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="contentor">
+    <div class="segmentado" role="group" aria-label="Escolher o dia">
+      <button type="button" class="dia" id="dia-hoje" aria-pressed="true">Hoje</button>
+      <button type="button" class="dia" id="dia-amanha" aria-pressed="false">Amanhã</button>
+    </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+  </div>
+</div>
+
+<main class="contentor">
+  <section class="seccao" id="sec-agora" aria-labelledby="titulo-agora">
+    <h2 class="seccao-titulo" id="titulo-agora"><span class="ponto" aria-hidden="true"></span>Agora</h2>
+    <p class="seccao-sub">A decorrer ou a começar nas próximas 2 horas</p>
+    <div class="lista" id="lista-agora"></div>
+  </section>
+
+  <section class="subscrever" id="subscrever" aria-labelledby="titulo-sub" hidden>
+    <form id="form-sub" novalidate>
+      <h2 id="titulo-sub">Queres receber isto todos os dias no WhatsApp?</h2>
+      <p class="intro">Duas mensagens por dia, de manhã e ao fim da tarde, com o que há em Guimarães.</p>
+      <label class="rotulo-campo" for="telemovel">Número de telemóvel</label>
+      <div class="campo-tel" id="campo-tel">
+        <span class="prefixo" aria-hidden="true">+351</span>
+        <input id="telemovel" name="telemovel" type="tel" inputmode="tel" autocomplete="tel-national"
+               placeholder="912 345 678" aria-describedby="erro-tel" maxlength="20">
+      </div>
+      <p class="erro" id="erro-tel" aria-live="polite"></p>
+      <div class="consentimento">
+        <input type="checkbox" id="consentimento" aria-describedby="erro-cons">
+        <label for="consentimento">Aceito receber duas mensagens por dia durante o teste (2 semanas) e que o meu número seja usado só para isso. Posso sair a qualquer momento respondendo SAIR.</label>
+      </div>
+      <p class="nota-priv"><a href="privacidade.html">Como tratamos os teus dados</a></p>
+      <p class="erro" id="erro-cons" aria-live="polite"></p>
+      <div class="armadilha" aria-hidden="true">
+        <label for="website">Não preenchas este campo</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" class="botao botao--sub" id="btn-sub">Subscrever</button>
+      <p class="erro" id="erro-sub" aria-live="polite"></p>
+    </form>
+    <div class="sub-ok" id="sub-ok" tabindex="-1" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+      <p><strong>Subscrito!</strong> Vais receber a primeira mensagem amanhã de manhã.</p>
+    </div>
+  </section>
+
+  <section class="seccao" id="sec-hoje" aria-labelledby="titulo-hoje">
+    <h2 class="seccao-titulo" id="titulo-hoje">Ainda hoje</h2>
+    <p class="seccao-sub">Mais tarde, ao longo do dia</p>
+    <div class="lista" id="lista-hoje"></div>
+  </section>
+
+  <section class="seccao" id="sec-amanha" aria-labelledby="titulo-amanha" hidden>
+    <h2 class="seccao-titulo" id="titulo-amanha">Amanhã</h2>
+    <p class="seccao-sub" id="sub-amanha"></p>
+    <div class="lista" id="lista-amanha"></div>
+  </section>
+</main>
+
+<div class="faixa" id="faixa-sub" hidden>
+  <button type="button" id="btn-faixa">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4.5V16H6.5"/></svg>
+    Receber no WhatsApp
+  </button>
+</div>
+
+<footer class="rodape">
+  <div class="contentor">
+    <p>Teste de duas semanas de um projeto da Universidade do Minho. <a href="privacidade.html">Privacidade e dados recolhidos</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     CONFIGURAÇÃO — é só isto que tens de alterar
+     ===================================================================== */
+  var CONFIG = {
+    // URL do CSV publicado da folha "Eventos" (Ficheiro > Partilhar > Publicar na Web)
+    CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSxi8-tjwmlVcla3PPF-lz1M8OMcxstZ2ukYuwtwRXidIFaGHmHGPzQz2ncHLKBdhHX58CtGNFYKd7e/pub?gid=1493537165&single=true&output=csv',
+    // URL da aplicação Web do Apps Script (termina em /exec)
+    REGISTO_URL: 'https://script.google.com/macros/s/AKfycbxCWrtMxfbtGQO8a_MuO-rbxC9LjdbgPwGANF37GHb8GGqGcgA4S24YXA_cWfTe-W-HjA/exec', 
+    // Janela da secção "Agora", em minutos
+    JANELA_AGORA_MIN: 120,
+    // De quantos em quantos minutos a página volta a ler a folha
+    ATUALIZAR_MIN: 5,
+    // Se a página ficar escondida (noutra app) mais do que isto e a pessoa voltar,
+    // conta como um novo acesso, com origem "direto"
+    REGRESSO_MIN: 30
+  };
+  /* ===================================================================== */
+
+  var FUSO = 'Europe/Lisbon';
+  // Ordem dos botões de filtro. Só aparecem as categorias que têm eventos nesse dia;
+  // uma categoria nova escrita na folha aparece no fim, sem ser preciso mexer aqui.
+  var CATEGORIAS = ['Música', 'Cultura', 'Workshop', 'Workshops', 'Formação', 'Jogos', 'Quiz', 'Humor', 'Teatro',
+    'Espetáculo', 'Tradição', 'Experiência imersiva', 'Desporto', 'Movimento', 'Ar livre', 'Passeio', 'Diversão',
+    'Gastronomia', 'Mercado', 'Bar', 'Família', 'Outros'];
+  var COLUNAS = ['id', 'nome', 'local', 'zona', 'data', 'hora_inicio', 'hora_fim', 'categoria', 'preco',
+    'bilhete', 'onde_comprar', 'aceita_iniciantes', 'descricao_curta', 'link_mapa', 'ativo', 'publico', 'link_info',
+    'imagem_url'];
+
+  /* ---------- Ícones (SVG simples, desenhados à mão) ---------- */
+  var ICONES = {
+    todas: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
+    musica: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    cultura: '<path d="M12 3l9 5H3z"/><path d="M3 21h18"/><path d="M6 11v7M10 11v7M14 11v7M18 11v7"/>',
+    familia: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 11 0v1"/><path d="M14 20v-.5a3.75 3.75 0 0 1 7.5 0v.5"/>',
+    jogos: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/>',
+    desporto: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/>',
+    workshops: '<path d="M4 20l1.2-4.2L16 5l3 3L8.2 18.8z"/><path d="M14 7l3 3"/>',
+    gastronomia: '<path d="M7 3v18"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M17 21V3c-2.2 1.5-3 4.5-3 8h3"/>',
+    arlivre: '<path d="M2.5 20l6.5-11 4.5 7 3-4 5 8z"/><circle cx="17" cy="6" r="2"/>',
+    outros: '<path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/>',
+    pino: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
+  };
+  // Cada categoria da folha usa o ícone e a cor de uma destas famílias.
+  var FAMILIAS = {
+    'musica': 'musica',
+    'cultura': 'cultura', 'teatro': 'cultura', 'espetaculo': 'cultura', 'humor': 'cultura', 'tradicao': 'cultura',
+    'familia': 'familia',
+    'jogos': 'jogos', 'quiz': 'jogos', 'diversao': 'jogos',
+    'desporto': 'desporto', 'movimento': 'desporto',
+    'workshops': 'workshops', 'workshop': 'workshops', 'formacao': 'workshops',
+    'gastronomia': 'gastronomia', 'mercado': 'gastronomia', 'bar': 'gastronomia',
+    'ar livre': 'arlivre', 'passeio': 'arlivre'
+  };
+  var CORES = {
+    musica: '#6A4BB0', cultura: '#B0502A', familia: '#B23C6C', jogos: '#2C66A8', desporto: '#2F7A4B',
+    workshops: '#93600E', gastronomia: '#AD3A35', arlivre: '#2B7466', outros: '#55606E'
+  };
+  function familia(cat) { return FAMILIAS[chave(cat)] || 'outros'; }
+  function icone(nome) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('fill', 'none');
+    s.setAttribute('stroke', 'currentColor');
+    s.setAttribute('stroke-width', '1.8');
+    s.setAttribute('stroke-linecap', 'round');
+    s.setAttribute('stroke-linejoin', 'round');
+    s.setAttribute('aria-hidden', 'true');
+    s.setAttribute('focusable', 'false');
+    s.innerHTML = ICONES[nome] || ICONES.outros;
+    return s;
+  }
+
+  /* ---------- Utilitários ---------- */
+  function configurado(url) { return /^https:\/\//.test(url || ''); }
+  function pad(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
+  function chave(s) {
+    return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+  }
+  function eNao(v) { var c = chave(v); return c === 'nao' || c === 'n' || c === 'false' || c === '0'; }
+  function eSim(v) { var c = chave(v); return c.indexOf('sim') === 0 || c === 's' || c === 'true' || c === '1'; }
+  function eLink(v) { return /^https?:\/\//i.test(String(v || '').trim()); }
+  function desconhecido(v) { return /nao divulgad|nao indicad|desconhecid|a definir/.test(chave(v)); }
+
+  function lerLS(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function gravarLS(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* modo privado, etc. */ } }
+  function lerSS(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function gravarSS(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) { } }
+
+  function gerarId() {
+    try {
+      var a = new Uint8Array(8);
+      window.crypto.getRandomValues(a);
+      return Array.prototype.map.call(a, function (b) { return pad(b.toString(16)); }).join('');
+    } catch (e) {
+      return Math.random().toString(16).slice(2, 10) + Date.now().toString(16);
+    }
+  }
+
+  /* ---------- Hora de Portugal, seja qual for o fuso do telemóvel ---------- */
+  var fmtPartes = new Intl.DateTimeFormat('en-GB', {
+    timeZone: FUSO, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+  });
+  function agoraLisboa() {
+    var p = {};
+    fmtPartes.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var h = Number(p.hour) % 24;
+    return {
+      data: p.year + '-' + p.month + '-' + p.day,
+      ano: Number(p.year), mes: Number(p.month), dia: Number(p.day),
+      min: h * 60 + Number(p.minute),
+      hhmm: pad(h) + ':' + p.minute,
+      texto: p.year + '-' + p.month + '-' + p.day + ' ' + pad(h) + ':' + p.minute + ':' + p.second
+    };
+  }
+  function diaAnterior(a) { return new Date(Date.UTC(a.ano, a.mes - 1, a.dia - 1)).toISOString().slice(0, 10); }
+  function diaSeguinte(a) { return new Date(Date.UTC(a.ano, a.mes - 1, a.dia + 1)).toISOString().slice(0, 10); }
+  function maiuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function amanhaPorExtenso() {
+    var a = agoraLisboa();
+    return maiuscula(new Intl.DateTimeFormat('pt-PT', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' })
+      .format(new Date(Date.UTC(a.ano, a.mes - 1, a.dia + 1, 12))));
+  }
+  function dataPorExtenso() {
+    return maiuscula(new Intl.DateTimeFormat('pt-PT', { timeZone: FUSO, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date()));
+  }
+  // Aceita 2026-12-03 e também 03/12/2026 (caso a folha converta a data)
+  function normData(v) {
+    v = String(v || '').trim();
+    var m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return m[1] + '-' + pad(m[2]) + '-' + pad(m[3]);
+    m = v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/);
+    if (m) return m[3] + '-' + pad(m[2]) + '-' + pad(m[1]);
+    return '';
+  }
+  // Aceita 9:00, 09:00, 09:00:00 e 21h30
+  function minutos(v) {
+    var m = String(v || '').trim().match(/^(\d{1,2})[:hH.](\d{2})/);
+    if (!m) return null;
+    var h = Number(m[1]), mi = Number(m[2]);
+    if (h > 24 || mi > 59) return null;
+    return h * 60 + mi;
+  }
+  function hhmm(min) { min = ((min % 1440) + 1440) % 1440; return pad(Math.floor(min / 60)) + ':' + pad(min % 60); }
+
+  /* ---------- Visitante, código de subscritor, origem e sessão ---------- */
+  var params = new URLSearchParams(window.location.search);
+
+  // Id de visitante: aleatório e anónimo, criado na primeira visita e guardado neste telemóvel.
+  var VISITANTE = lerLS('me_visitante');
+  if (!/^[a-f0-9]{8,32}$/.test(VISITANTE || '')) {
+    VISITANTE = gerarId();
+    gravarLS('me_visitante', VISITANTE);
+  }
+
+  // Código de subscritor (S001...): vem no link das mensagens (?u=S001) ou é devolvido ao subscrever.
+  var CODIGO = '';
+  var uParam = String(params.get('u') || '').trim();
+  if (/^[A-Za-z0-9_-]{1,20}$/.test(uParam)) {
+    CODIGO = uParam.toUpperCase();
+    gravarLS('me_u', CODIGO);
+  } else {
+    CODIGO = lerLS('me_u') || '';
+  }
+  function jaSubscreveu() { return lerLS('me_subscrito') === '1' || /^S\d+$/.test(CODIGO); }
+
+  // Origem: geral (divulgação), manha e tarde (mensagens diárias). Sem parâmetro: direto.
+  var oParam = chave(params.get('o'));
+  var ORIGEM = ['geral', 'manha', 'tarde'].indexOf(oParam) >= 0 ? oParam : 'direto';
+  var SESSAO;
+
+  // Se a pessoa só recarregou a página, mantém-se a mesma sessão e não se conta novo acesso.
+  var navTipo = '';
+  try {
+    var nav = performance.getEntriesByType('navigation')[0];
+    navTipo = nav ? nav.type : (performance.navigation && performance.navigation.type === 1 ? 'reload' : '');
+  } catch (e) { }
+  var recarregou = (navTipo === 'reload' || navTipo === 'back_forward') && lerSS('me_sessao');
+
+  if (recarregou) {
+    SESSAO = lerSS('me_sessao');
+    ORIGEM = lerSS('me_origem') || ORIGEM;
+  } else {
+    SESSAO = gerarId();
+    gravarSS('me_sessao', SESSAO);
+    gravarSS('me_origem', ORIGEM);
+  }
+
+  // Tira u e o do endereço: se a pessoa guardar a página nos favoritos,
+  // os próximos acessos não ficam marcados como "manha"/"tarde".
+  if (params.has('u') || params.has('o')) {
+    params.delete('u'); params.delete('o');
+    var q = params.toString();
+    try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) { }
+  }
+
+  /* ---------- Envio de registos para o Apps Script ---------- */
+  function registar(tipo, extra) {
+    // O número de telemóvel NUNCA entra nos registos: só vai para o separador "Subscritores".
+    var dados = {
+      data_hora: agoraLisboa().texto, id_visitante: VISITANTE, codigo: CODIGO, origem: ORIGEM, tipo: tipo,
+      id_evento: '', categoria: '', seccao: '', detalhe: '', sessao: SESSAO
+    };
+    if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) dados[k] = extra[k];
+
+    if (!configurado(CONFIG.REGISTO_URL)) {
+      if (window.console) console.info('[MicroEventos] Registo não enviado (falta o URL do Apps Script):', dados);
+      return;
+    }
+    var corpo = JSON.stringify(dados);
+    try {
+      if (window.fetch) {
+        fetch(CONFIG.REGISTO_URL, {
+          method: 'POST', mode: 'no-cors', keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: corpo
+        }).catch(function () { });
+        return;
+      }
+    } catch (e) { }
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon(CONFIG.REGISTO_URL, new Blob([corpo], { type: 'text/plain;charset=utf-8' }));
+    } catch (e) { }
+  }
+
+  /* ---------- "Vou" guardado neste telemóvel ---------- */
+  var VOU = {};
+  try { VOU = JSON.parse(lerLS('me_vou') || '{}') || {}; } catch (e) { VOU = {}; }
+
+  /* ---------- Leitura do CSV ---------- */
+  function lerCSV(texto) {
+    texto = texto.replace(/^﻿/, '');
+    var linhas = [], linha = [], campo = '', aspas = false;
+    for (var i = 0; i < texto.length; i++) {
+      var c = texto[i];
+      if (aspas) {
+        if (c === '"') {
+          if (texto[i + 1] === '"') { campo += '"'; i++; } else { aspas = false; }
+        } else { campo += c; }
+      } else if (c === '"') { aspas = true; }
+      else if (c === ',') { linha.push(campo); campo = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && texto[i + 1] === '\n') i++;
+        linha.push(campo); linhas.push(linha); linha = []; campo = '';
+      } else { campo += c; }
+    }
+    if (campo !== '' || linha.length) { linha.push(campo); linhas.push(linha); }
+    return linhas;
+  }
+
+  function paraEventos(linhas) {
+    if (!linhas.length) return [];
+    var cab = linhas[0].map(function (h) { return chave(h).replace(/\s+/g, '_'); });
+    var idx = {};
+    COLUNAS.forEach(function (c, i) { var j = cab.indexOf(c); idx[c] = j >= 0 ? j : (cab.length ? -1 : i); });
+    return linhas.slice(1).map(function (l) {
+      var o = {};
+      COLUNAS.forEach(function (c) { o[c] = idx[c] < 0 || l[idx[c]] == null ? '' : String(l[idx[c]]).trim(); });
+      return o;
+    }).filter(function (e) { return e.nome && !eNao(e.ativo); });
+  }
+
+  function categoriaNormal(texto) {
+    var k = chave(texto);
+    if (!k) return 'Outros';
+    for (var i = 0; i < CATEGORIAS.length; i++) if (chave(CATEGORIAS[i]) === k) return CATEGORIAS[i];
+    return String(texto).trim();
+  }
+
+  /* ---------- Separar em "Agora", "Ainda hoje" e "Amanhã" ---------- */
+  function classificar(lista) {
+    var a = agoraLisboa(), hoje = a.data, ontem = diaAnterior(a), amanha = diaSeguinte(a), agora = a.min;
+    var res = { agora: [], hoje: [], amanha: [] };
+    lista.forEach(function (e) {
+      var d = normData(e.data);
+      var ini = minutos(e.hora_inicio);
+      if (d === amanha) {
+        var f = minutos(e.hora_fim);
+        if (ini !== null && f !== null && f <= ini) f += 1440;
+        res.amanha.push(Object.assign({}, e, {
+          _id: e.id || (d + '|' + e.nome), _ini: ini === null ? 100000 : ini, _fim: f,
+          _semHora: ini === null, _semFim: f === null, _cat: categoriaNormal(e.categoria), _seccao: 'amanha'
+        }));
+        return;
+      }
+      // Hora não divulgada: só entra em "Ainda hoje" (no fim da lista), nunca em "Agora".
+      if (ini === null) {
+        if (d === hoje) res.hoje.push(Object.assign({}, e, {
+          _id: e.id || (d + '|' + e.nome), _ini: 100000, _semHora: true,
+          _cat: categoriaNormal(e.categoria), _agora: agora, _seccao: 'hoje'
+        }));
+        return;
+      }
+      var desloc;
+      if (d === hoje) desloc = 0;
+      else if (d === ontem) desloc = -1440;     // eventos de ontem que passam da meia-noite
+      else return;
+      var fim = minutos(e.hora_fim), semFim = fim === null;
+      if (semFim) fim = ini + 120;
+      else if (fim <= ini) fim += 1440;          // termina depois da meia-noite
+      var inicio = ini + desloc, termo = fim + desloc;
+      if (termo <= agora) return;                // já terminou
+      var item = Object.assign({}, e, {
+        _id: e.id || (d + '|' + e.nome), _ini: inicio, _fim: termo, _semFim: semFim,
+        _cat: categoriaNormal(e.categoria), _agora: agora
+      });
+      if (inicio <= agora + CONFIG.JANELA_AGORA_MIN) { item._seccao = 'agora'; res.agora.push(item); }
+      else if (desloc === 0) { item._seccao = 'hoje'; res.hoje.push(item); }
+    });
+    function ordem(x, y) { return x._ini - y._ini || x.nome.localeCompare(y.nome, 'pt'); }
+    res.agora.sort(ordem); res.hoje.sort(ordem); res.amanha.sort(ordem);
+    return res;
+  }
+
+  /* ---------- Desenho da página ---------- */
+  function el(tag, atrs) {
+    var n = document.createElement(tag);
+    if (atrs) for (var k in atrs) {
+      if (k === 'texto') n.textContent = atrs[k];
+      else if (k === 'classe') n.className = atrs[k];
+      else n.setAttribute(k, atrs[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var f = arguments[i];
+      if (f == null || f === false) continue;
+      n.appendChild(typeof f === 'string' ? document.createTextNode(f) : f);
+    }
+    return n;
+  }
+
+  // Texto do bilhete para a linha de detalhe. '' quando não há nada útil a dizer.
+  function textoBilhete(e) {
+    var c = chave(e.bilhete);
+    if (!c || eNao(e.bilhete) || c === 'esgotado' || desconhecido(e.bilhete)) return '';
+    if (c === 'sim, antecipado') return 'Compra antecipada';
+    if (c === 'sim, a porta') return 'À porta';
+    if (c === 'sim') return 'É preciso bilhete ou marcação';
+    return e.bilhete.trim();
+  }
+
+  // Sem local concreto, não faz sentido mostrar "Ver no mapa".
+  function temLocal(e) {
+    return eLink(e.link_mapa) || (e.local && !desconhecido(e.local));
+  }
+
+  function linkMapa(e) {
+    if (eLink(e.link_mapa)) return e.link_mapa.trim();
+    var q = [e.local, e.zona, 'Guimarães'].filter(Boolean).join(', ');
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  }
+
+  // Link direto para a imagem. Aceita:
+  //  - links https:// para uma imagem;
+  //  - links de partilha do Google Drive (são convertidos automaticamente);
+  //  - caminhos para imagens guardadas junto da página, por exemplo imagens/concerto.jpg.
+  function urlImagem(v) {
+    v = String(v || '').trim();
+    if (!v) return '';
+    var m = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);
+    if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000';
+    if (/^https:\/\//i.test(v)) return v;
+    if (/^[\w\-.\/]+\.(jpe?g|png|webp|gif|avif)$/i.test(v) && v.indexOf('..') < 0) return v;
+    return '';
+  }
+
+  // Imagem do evento, ou um fundo com a cor e o ícone da categoria se não houver (ou se falhar).
+  function media(e) {
+    var fam = familia(e._cat);
+    var caixa = el('div', { classe: 'media' });
+    function substituta() {
+      var s = el('div', { classe: 'substituta' });
+      s.style.backgroundColor = CORES[fam];
+      s.appendChild(icone(fam));
+      return s;
+    }
+    var url = urlImagem(e.imagem_url);
+    if (url) {
+      var img = el('img', { src: url, alt: '', loading: 'lazy', decoding: 'async' });
+      img.addEventListener('error', function () {
+        if (img.parentNode) img.parentNode.replaceChild(substituta(), img);
+      });
+      caixa.appendChild(img);
+    } else {
+      caixa.appendChild(substituta());
+    }
+    return caixa;
+  }
+
+  function atualizarBotaoVou(b, marcado) {
+    b.setAttribute('aria-pressed', marcado ? 'true' : 'false');
+    b.textContent = marcado ? 'Vou ✓' : 'Vou';
+  }
+
+  // variante: 'destaque' (cartão largo do carrossel "Agora") ou 'lista' (cartão compacto)
+  function cartao(e, variante) {
+    // Hora
+    var horaLinha = el('p', { classe: 'hora-linha' },
+      el('span', { classe: 'hora', texto: e._semHora ? 'Todo o dia' : hhmm(e._ini) }),
+      (!e._semHora && !e._semFim) ? el('span', { classe: 'hora-fim', texto: 'até ' + hhmm(e._fim) }) : null);
+
+    // Etiquetas: preço, público, categoria, iniciantes, esgotado
+    var etq = el('ul', { classe: 'etiquetas', 'aria-label': 'Detalhes' });
+    if (e.preco && !desconhecido(e.preco)) etq.appendChild(el('li', { classe: 'etq etq--preco', texto: e.preco }));
+    if (chave(e.bilhete) === 'esgotado') etq.appendChild(el('li', { classe: 'etq etq--esgotado', texto: 'Esgotado' }));
+    else if (eNao(e.bilhete)) etq.appendChild(el('li', { classe: 'etq', texto: 'Sem bilhete' }));
+    var pub = chave(e.publico);
+    if (pub && pub !== 'todos' && !desconhecido(e.publico)) etq.appendChild(el('li', { classe: 'etq', texto: e.publico }));
+    if (eSim(e.aceita_iniciantes)) etq.appendChild(el('li', { classe: 'etq etq--iniciantes', texto: 'Aceita iniciantes' }));
+    etq.appendChild(el('li', { classe: 'etq etq--cat', texto: e._cat }));
+
+    // No cartão compacto, as etiquetas passam para baixo, a toda a largura (ao lado da imagem ficam apertadas).
+    var corpo = el('div', { classe: 'corpo' },
+      horaLinha,
+      el('h3', { texto: e.nome }),
+      e.local ? el('p', { classe: 'local' }, icone('pino'), [e.local, e.zona].filter(Boolean).join(' · ')) : null,
+      variante === 'destaque' ? etq : null);
+
+    // Descrição, bilhete e "Mais informação"
+    var mais = el('p', { classe: 'mais' });
+    var tb = textoBilhete(e);
+    if (tb) {
+      mais.appendChild(el('span', { texto: 'Bilhete: ' + tb }));
+      if (e.onde_comprar) {
+        if (eLink(e.onde_comprar)) {
+          var aB = el('a', { href: e.onde_comprar.trim(), target: '_blank', rel: 'noopener', texto: 'Comprar bilhete' });
+          aB.addEventListener('click', function () {
+            registar('ver_bilhete', { id_evento: e._id, categoria: e._cat, seccao: e._seccao });
+          });
+          mais.appendChild(aB);
+        } else {
+          mais.appendChild(el('span', { texto: e.onde_comprar }));
+        }
+      }
+    }
+    if (eLink(e.link_info)) {
+      var info = el('a', { href: e.link_info.trim(), target: '_blank', rel: 'noopener', texto: 'Mais informação' });
+      info.setAttribute('aria-label', 'Mais informação sobre ' + e.nome);
+      info.addEventListener('click', function () {
+        registar('ver_info', { id_evento: e._id, categoria: e._cat, seccao: e._seccao });
+      });
+      mais.appendChild(info);
+    }
+    var extra = el('div', { classe: 'extra' },
+      variante === 'lista' ? etq : null,
+      e.descricao_curta ? el('p', { classe: 'desc', texto: e.descricao_curta }) : null,
+      mais.childNodes.length ? mais : null);
+
+    // Botões
+    var mapa = null;
+    if (temLocal(e)) {
+      mapa = el('a', { classe: 'botao botao--sec', href: linkMapa(e), target: '_blank', rel: 'noopener' }, icone('pino'), 'Ver no mapa');
+      mapa.setAttribute('aria-label', 'Ver no mapa: ' + (e.local || e.nome));
+      mapa.addEventListener('click', function () {
+        registar('ver_mapa', { id_evento: e._id, categoria: e._cat, seccao: e._seccao });
+      });
+    }
+    var vou = el('button', { type: 'button', classe: 'botao botao--vou' });
+    vou.setAttribute('aria-label', 'Vou a ' + e.nome);
+    atualizarBotaoVou(vou, !!VOU[e._id]);
+    vou.addEventListener('click', function () {
+      var marcado = !VOU[e._id];
+      if (marcado) VOU[e._id] = 1; else delete VOU[e._id];
+      gravarLS('me_vou', JSON.stringify(VOU));
+      atualizarBotaoVou(vou, marcado);
+      vou.classList.remove('pop');
+      void vou.offsetWidth;                      // reinicia a animação
+      if (marcado) vou.classList.add('pop');
+      registar(marcado ? 'vou' : 'vou_cancelar', { id_evento: e._id, categoria: e._cat, seccao: e._seccao });
+    });
+    vou.addEventListener('animationend', function () { vou.classList.remove('pop'); });
+
+    var imagem = media(e);
+    if (variante === 'destaque') {
+      var falta = e._ini - e._agora;
+      imagem.appendChild(el('span', { classe: 'estado-agora',
+        texto: falta <= 0 ? 'A decorrer' : 'Daqui a ' + (falta < 60 ? falta + ' min' : Math.floor(falta / 60) + ' h ' + pad(falta % 60) + ' min') }));
+    }
+
+    return el('article', { classe: 'cartao cartao--' + variante },
+      imagem, corpo, extra, el('div', { classe: 'acoes' }, mapa, vou));
+  }
+
+  var estado = { eventos: [], filtro: 'Todas', dia: 'hoje', ultima: null, erro: false, demo: false, aCarregar: false };
+
+  function mensagemVazia(seccao) {
+    var f = estado.filtro;
+    if (seccao === 'amanha') {
+      return f === 'Todas'
+        ? 'Ainda não há nada marcado para amanhã. A lista vai sendo atualizada, volta mais tarde.'
+        : 'Nada de ' + f + ' para amanhã. Experimenta outra categoria.';
+    }
+    if (seccao === 'agora') {
+      return f === 'Todas'
+        ? 'Nada a começar nas próximas 2 horas. Espreita o que há ainda hoje.'
+        : 'Nada de ' + f + ' nas próximas 2 horas. Experimenta outra categoria ou espreita o que há ainda hoje.';
+    }
+    return f === 'Todas'
+      ? 'Por hoje não há mais nada marcado. Volta amanhã, que há novidades.'
+      : 'Mais nada de ' + f + ' para hoje. Experimenta outra categoria.';
+  }
+
+  function vazio(texto, nomeIcone) {
+    return el('p', { classe: 'vazio' }, icone(nomeIcone), el('span', { texto: texto }));
+  }
+
+  function desenharLista(id, itens, seccao) {
+    var c = document.getElementById(id);
+    c.textContent = '';
+    // No "Agora", mais do que um evento vira carrossel horizontal.
+    var carrossel = seccao === 'agora' && itens.length > 1;
+    c.className = carrossel ? 'carrossel' : 'lista';
+    if (carrossel) {
+      c.setAttribute('tabindex', '0');
+      c.setAttribute('aria-label', itens.length + ' eventos agora. Desliza para o lado para ver todos.');
+    } else {
+      c.removeAttribute('tabindex');
+      c.removeAttribute('aria-label');
+    }
+    if (!estado.ultima && !estado.erro) { c.appendChild(vazio('A carregar eventos…', 'relogio')); return; }
+    if (!itens.length) { c.appendChild(vazio(mensagemVazia(seccao), seccao === 'agora' ? 'relogio' : 'calendario')); return; }
+    var variante = seccao === 'agora' ? 'destaque' : 'lista';
+    itens.forEach(function (e) { c.appendChild(cartao(e, variante)); });
+  }
+
+  function desenhar() {
+    document.getElementById('hoje').textContent = dataPorExtenso();
+    var r = classificar(estado.eventos);
+    var eAmanha = estado.dia === 'amanha';
+    desenharFiltros(eAmanha ? r.amanha : r.agora.concat(r.hoje));
+    function filtrar(l) {
+      return estado.filtro === 'Todas' ? l : l.filter(function (e) { return e._cat === estado.filtro; });
+    }
+    document.getElementById('sec-agora').hidden = eAmanha;
+    document.getElementById('sec-hoje').hidden = eAmanha;
+    document.getElementById('sec-amanha').hidden = !eAmanha;
+    posicionarSubscricao(eAmanha);
+    if (eAmanha) {
+      document.getElementById('sub-amanha').textContent = amanhaPorExtenso();
+      desenharLista('lista-amanha', filtrar(r.amanha), 'amanha');
+    } else {
+      desenharLista('lista-agora', filtrar(r.agora), 'agora');
+      desenharLista('lista-hoje', filtrar(r.hoje), 'hoje');
+    }
+
+    var at = document.getElementById('atualizado');
+    if (estado.ultima) at.textContent = 'Atualizado às ' + estado.ultima;
+    else if (estado.erro) at.textContent = 'Sem ligação';
+
+    var aviso = document.getElementById('aviso');
+    if (estado.erro) {
+      aviso.textContent = estado.ultima
+        ? 'Não foi possível atualizar. Estás a ver a lista das ' + estado.ultima + '. Verifica a ligação e tenta outra vez.'
+        : 'Não foi possível carregar os eventos. Verifica a ligação à Internet e tenta outra vez.';
+      aviso.hidden = false;
+    } else if (estado.demo) {
+      aviso.textContent = 'Modo de demonstração: ainda falta colar o endereço da folha de eventos no ficheiro index.html. Os eventos abaixo são fictícios.';
+      aviso.hidden = false;
+    } else {
+      aviso.hidden = true;
+    }
+  }
+
+  // Botões: "Todas" + as categorias com eventos nesse dia (e a escolhida, mesmo que já não tenha).
+  var filtrosAtuais = '';
+  function desenharFiltros(visiveis) {
+    var presentes = {};
+    visiveis.forEach(function (e) { presentes[e._cat] = true; });
+    if (estado.filtro !== 'Todas') presentes[estado.filtro] = true;
+    var lista = CATEGORIAS.filter(function (c) { return presentes[c]; });
+    Object.keys(presentes).sort(function (a, b) { return a.localeCompare(b, 'pt'); }).forEach(function (c) {
+      if (lista.indexOf(c) < 0) lista.push(c);
+    });
+    lista = ['Todas'].concat(lista);
+    var assinatura = lista.join('|');
+    if (assinatura === filtrosAtuais) return;   // nada mudou: não refaz os botões
+    filtrosAtuais = assinatura;
+
+    var c = document.getElementById('filtros');
+    c.textContent = '';
+    lista.forEach(function (cat) {
+      var b = el('button', { type: 'button', classe: 'filtro', 'data-cat': cat, 'aria-pressed': cat === estado.filtro ? 'true' : 'false' },
+        icone(cat === 'Todas' ? 'todas' : familia(cat)), el('span', { texto: cat }));
+      b.addEventListener('click', function () {
+        if (estado.filtro === cat) return;
+        estado.filtro = cat;
+        Array.prototype.forEach.call(c.children, function (x) {
+          x.setAttribute('aria-pressed', x.getAttribute('data-cat') === cat ? 'true' : 'false');
+        });
+        registar('filtro', { categoria: cat });
+        desenhar();
+      });
+      c.appendChild(b);
+    });
+  }
+
+  /* ---------- Carregar eventos ---------- */
+  var btnAtualizar = document.getElementById('btn-atualizar');
+
+  function carregar() {
+    if (estado.aCarregar) return;
+    estado.aCarregar = true;
+    btnAtualizar.disabled = true;
+    btnAtualizar.setAttribute('aria-busy', 'true');
+
+    var pedido;
+    if (!configurado(CONFIG.CSV_URL)) {
+      estado.demo = true;
+      pedido = Promise.resolve(eventosDemo());
+    } else {
+      pedido = fetch(CONFIG.CSV_URL, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(function (t) {
+          if (/^\s*</.test(t)) throw new Error('A folha não está publicada como CSV');
+          return paraEventos(lerCSV(t));
+        });
+    }
+
+    pedido.then(function (lista) {
+      estado.eventos = lista;
+      estado.ultima = agoraLisboa().hhmm;
+      estado.erro = false;
+    }).catch(function (err) {
+      estado.erro = true;
+      if (window.console) console.warn('[MicroEventos] Erro a carregar eventos:', err);
+    }).then(function () {
+      estado.aCarregar = false;
+      btnAtualizar.disabled = false;
+      btnAtualizar.removeAttribute('aria-busy');
+      desenhar();
+      atualizarSubscricao();
+    });
+  }
+
+  /* ---------- Eventos de demonstração (só enquanto o CSV não está configurado) ---------- */
+  function eventosDemo() {
+    var hoje = agoraLisboa().data;
+    var d = [
+      ['E001', 'Corrida matinal pela cidade', 'Largo do Toural', 'Centro', '08:30', '09:30', 'Desporto', 'Grátis', 'Não', '', 'Sim', 'Corrida leve de 5 km a ritmo de conversa.'],
+      ['E003', 'Caminhada à Penha', 'Estação do Teleférico', 'Costa', '10:00', '12:30', 'Ar livre', 'Grátis', 'Não', '', 'Sim', 'Subida a pé pelos trilhos da Penha.'],
+      ['E004', 'Oficina de serigrafia', 'Plataforma das Artes e da Criatividade', 'Centro', '11:00', '13:00', 'Workshops', '5 €', 'Sim, antecipado', 'https://example.com/bilhetes/serigrafia', 'Sim', 'Imprime a tua própria t-shirt.'],
+      ['E006', 'Visita guiada ao Centro Histórico', 'Largo da Oliveira', 'Centro Histórico', '14:00', '15:30', 'Cultura', '3 €', 'Sim, à porta', '', 'Sim', 'Percurso pelas histórias menos conhecidas da cidade.'],
+      ['E008', 'Tarde de jogos de tabuleiro', 'Café Tabuleiro', 'Centro', '16:00', '20:00', 'Jogos', 'Grátis', 'Não', '', 'Sim', 'Mais de 50 jogos para experimentar.'],
+      ['E010', 'Prova de vinho verde', 'Adega do Largo', 'Centro Histórico', '18:30', '20:00', 'Gastronomia', '8 €', 'Sim, antecipado', 'Na própria adega, até às 17:00', 'Não', 'Três vinhos da região com petiscos. Só para maiores de 18.'],
+      ['E013', 'Concerto acústico', 'Praça de Santiago', 'Centro Histórico', '21:00', '22:30', 'Música', 'Grátis', 'Não', '', 'Sim', 'Duo de guitarra e voz.'],
+      ['E015', 'DJ set de fim de noite', 'Bar da Praça', 'Centro Histórico', '23:00', '02:00', 'Música', '5 €', 'Sim, à porta', '', 'Sim', 'Eletrónica e funk.']
+    ];
+    return d.map(function (r) {
+      return { id: r[0], nome: r[1], local: r[2], zona: r[3], data: hoje, hora_inicio: r[4], hora_fim: r[5], categoria: r[6],
+        preco: r[7], bilhete: r[8], onde_comprar: r[9], aceita_iniciantes: r[10], descricao_curta: r[11], link_mapa: '', ativo: 'Sim',
+        publico: '', link_info: '', imagem_url: '' };
+    });
+  }
+
+  /* ---------- Subscrição ---------- */
+  var cartaoSub = document.getElementById('subscrever');
+  var formSub = document.getElementById('form-sub');
+  var subOk = document.getElementById('sub-ok');
+  var faixa = document.getElementById('faixa-sub');
+  var campoTel = document.getElementById('campo-tel');
+  var inputTel = document.getElementById('telemovel');
+  var inputCons = document.getElementById('consentimento');
+  var btnSub = document.getElementById('btn-sub');
+  var erroTel = document.getElementById('erro-tel');
+  var erroCons = document.getElementById('erro-cons');
+  var erroSub = document.getElementById('erro-sub');
+  var subscreveuAgora = false;      // subscreveu nesta visita: mostra a confirmação
+  var cartaoVisivel = false;
+
+  // Aceita 912345678, 912 345 678, +351 912 345 678 e 00351912345678. Devolve '+351912345678' ou ''.
+  function normalizarTelemovel(v) {
+    var s = String(v || '').replace(/[\s.\-()]/g, '').replace(/^(\+|00)351/, '');
+    return /^9\d{8}$/.test(s) ? '+351' + s : '';
+  }
+
+  // Entre "Agora" e "Ainda hoje"; no separador "Amanhã", depois da lista.
+  function posicionarSubscricao(eAmanha) {
+    var antes = document.getElementById(eAmanha ? 'sec-amanha' : 'sec-agora');
+    if (antes.nextElementSibling !== cartaoSub) antes.parentNode.insertBefore(cartaoSub, antes.nextElementSibling);
+  }
+
+  function atualizarSubscricao() {
+    // Só aparece depois de os eventos carregarem: antes disso estaria fora do sítio
+    // (logo no topo) e contaria como "visto" sem a pessoa ter chegado lá.
+    var carregado = !!(estado.ultima || estado.erro);
+    var mostrar = carregado && (!jaSubscreveu() || subscreveuAgora);
+    cartaoSub.hidden = !mostrar;
+    faixa.hidden = jaSubscreveu() || cartaoVisivel || !estado.ultima;
+  }
+
+  function mostrarErro(p, texto) { p.textContent = texto; }
+
+  formSub.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    mostrarErro(erroTel, ''); mostrarErro(erroCons, ''); mostrarErro(erroSub, '');
+    campoTel.classList.remove('invalido'); inputTel.removeAttribute('aria-invalid');
+
+    var numero = normalizarTelemovel(inputTel.value);
+    if (!numero) {
+      mostrarErro(erroTel, 'Escreve um número de telemóvel português: 9 algarismos, a começar por 9 (por exemplo, 912 345 678).');
+      campoTel.classList.add('invalido'); inputTel.setAttribute('aria-invalid', 'true');
+    }
+    if (!inputCons.checked) mostrarErro(erroCons, 'Para subscrever, tens de aceitar receber as mensagens.');
+    if (!numero) { inputTel.focus(); return; }
+    if (!inputCons.checked) { inputCons.focus(); return; }
+    if (document.getElementById('website').value) return;        // preenchido por um robô
+    if (!configurado(CONFIG.REGISTO_URL)) {
+      mostrarErro(erroSub, 'A subscrição ainda não está ligada: falta o URL do Apps Script no index.html.');
+      return;
+    }
+
+    btnSub.disabled = true;
+    btnSub.textContent = 'A subscrever…';
+    // Pedido "simples" (texto, sem cabeçalhos especiais): o Apps Script responde com o código
+    // e o navegador deixa a página ler a resposta. Ver SETUP.md, "Como a subscrição recebe o código".
+    fetch(CONFIG.REGISTO_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        acao: 'subscrever', numero: numero, consentimento: true,
+        id_visitante: VISITANTE, origem: ORIGEM, sessao: SESSAO, data_hora: agoraLisboa().texto
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (resp) {
+      if (resp && resp.estado === 'ok' && /^S\d+$/.test(resp.codigo || '')) {
+        subscricaoConcluida(resp.codigo);
+      } else if (resp && resp.estado === 'numero_invalido') {
+        mostrarErro(erroTel, 'Este número não parece válido. Confirma os 9 algarismos.');
+        campoTel.classList.add('invalido');
+      } else {
+        throw new Error('Resposta inesperada');
+      }
+    }).catch(function (err) {
+      if (window.console) console.warn('[MicroEventos] Erro na subscrição:', err);
+      // Tentar outra vez é seguro: o Apps Script não duplica números já subscritos.
+      mostrarErro(erroSub, 'Não foi possível concluir a subscrição. Verifica a ligação e tenta outra vez.');
+    }).then(function () {
+      btnSub.disabled = false;
+      btnSub.textContent = 'Subscrever';
+    });
+  });
+
+  function subscricaoConcluida(codigo) {
+    CODIGO = codigo;
+    gravarLS('me_u', codigo);
+    gravarLS('me_subscrito', '1');
+    subscreveuAgora = true;
+    inputTel.value = '';
+    formSub.hidden = true;
+    subOk.hidden = false;
+    subOk.focus();
+    registar('subscricao');
+    atualizarSubscricao();
+  }
+
+  document.getElementById('btn-faixa').addEventListener('click', function () {
+    var suave = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    cartaoSub.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'center' });
+    setTimeout(function () { try { inputTel.focus({ preventScroll: true }); } catch (e) { inputTel.focus(); } }, suave ? 450 : 0);
+  });
+
+  // Saber quando o cartão está no ecrã: esconde a faixa e regista "subscricao_vista" (uma vez por sessão).
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        cartaoVisivel = en.isIntersecting;
+        if (en.intersectionRatio >= 0.5 && !jaSubscreveu() && lerSS('me_sub_vista') !== SESSAO) {
+          gravarSS('me_sub_vista', SESSAO);
+          registar('subscricao_vista');
+        }
+      });
+      atualizarSubscricao();
+    }, { threshold: [0, 0.5] }).observe(cartaoSub);
+  }
+
+  /* ---------- Arranque ---------- */
+  desenhar();
+  carregar();
+  if (!recarregou) registar('acesso');
+
+  btnAtualizar.addEventListener('click', carregar);
+
+  // Separadores Hoje / Amanhã. Cada mudança fica registada (separador, com a secção hoje/amanha).
+  var botoesDia = { hoje: document.getElementById('dia-hoje'), amanha: document.getElementById('dia-amanha') };
+  Object.keys(botoesDia).forEach(function (dia) {
+    botoesDia[dia].addEventListener('click', function () {
+      if (estado.dia === dia) return;
+      estado.dia = dia;
+      botoesDia.hoje.setAttribute('aria-pressed', dia === 'hoje' ? 'true' : 'false');
+      botoesDia.amanha.setAttribute('aria-pressed', dia === 'amanha' ? 'true' : 'false');
+      registar('separador', { seccao: dia });
+      desenhar();
+    });
+  });
+  setInterval(carregar, CONFIG.ATUALIZAR_MIN * 60 * 1000);
+  // Redesenha a cada minuto para que "Agora" e "Daqui a…" estejam sempre certos
+  setInterval(function () { if (!document.hidden) desenhar(); }, 60 * 1000);
+
+  atualizarSubscricao();
+
+  // Quando a pessoa volta a uma página que ficou aberta em segundo plano
+  var escondidaDesde = null;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { escondidaDesde = Date.now(); return; }
+    if (escondidaDesde === null) return;
+    var minutosFora = (Date.now() - escondidaDesde) / 60000;
+    escondidaDesde = null;
+    if (minutosFora >= CONFIG.REGRESSO_MIN) {
+      SESSAO = gerarId();
+      ORIGEM = 'direto';
+      gravarSS('me_sessao', SESSAO);
+      gravarSS('me_origem', ORIGEM);
+      registar('acesso', { detalhe: 'regresso' });
+    }
+    if (minutosFora >= 1) carregar(); else desenhar();
+  });
+})();
+</script>
+</body>
+</html>

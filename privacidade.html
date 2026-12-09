@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade – MicroEventos</title>
+<meta name="theme-color" content="#0B5E4F">
+<script>
+  /* =====================================================================
+     CONFIGURAÇÃO — muda só isto
+     ===================================================================== */
+  var PRIVACIDADE = {
+    EMAIL_GRUPO: '[EMAIL DO GRUPO]',   // ex.: 'microeventos.uminho@gmail.com'
+    DATA_APAGAR: '[DATA]'              // até quando tudo é apagado ou anonimizado, ex.: '31 de janeiro de 2027'
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --verde: #0B5E4F; --verde-escuro: #08463B; --fundo: #FAF6EF; --texto: #1F1B16;
+    --suave: #5C554C; --linha: #E6DFD3; --coral: #E4572E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px; line-height: 1.6; color: var(--texto); background: var(--fundo);
+  }
+  .contentor { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+  .topo { background: var(--verde); color: #fff; padding: 26px 0 22px; }
+  .topo h1 {
+    margin: 0; font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 30px; line-height: 1.1;
+  }
+  .topo p { margin: 6px 0 0; opacity: .9; font-size: 16px; }
+  main { padding: 10px 0 48px; }
+  h2 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 21px; line-height: 1.25; margin: 30px 0 6px; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 22px; }
+  a { color: var(--verde-escuro); }
+  a:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-radius: 4px; }
+  .resumo {
+    margin: 20px 0 0; padding: 14px 16px; background: #fff; border: 1px solid var(--linha);
+    border-left: 5px solid var(--verde); border-radius: 12px;
+  }
+  .resumo p { margin: 0; }
+  .nota { color: var(--suave); font-size: 15px; }
+  .voltar {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; margin-top: 28px;
+    border-radius: 999px; background: var(--verde); color: #fff; font-weight: 700; text-decoration: none;
+  }
+  .voltar:focus-visible { outline-color: var(--coral); }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="contentor">
+    <h1>Privacidade</h1>
+    <p>MicroEventos · Guimarães</p>
+  </div>
+</header>
+
+<main class="contentor">
+  <div class="resumo">
+    <p><strong>Em resumo:</strong> o teu número só serve para te enviarmos as mensagens e nunca é partilhado. Para sair, responde <strong>SAIR</strong>. Tudo é apagado ou anonimizado até <span class="js-data">[DATA]</span>.</p>
+  </div>
+
+  <h2>Quem somos e para quê</h2>
+  <p>O MicroEventos é um <strong>teste académico</strong>, feito por um grupo de estudantes para a unidade curricular de <strong>Inovação Digital da Universidade do Minho</strong>. Não é um serviço comercial e não tem publicidade.</p>
+  <p>Queremos perceber se uma página simples com o que está a acontecer agora em Guimarães é útil: se as pessoas a abrem, se voltam por iniciativa própria e se acabam por ir a atividades. Os resultados são apresentados de forma <strong>agregada</strong> (por exemplo, "40% dos subscritores voltaram na segunda semana"), nunca de forma que identifique alguém.</p>
+
+  <h2>Que dados recolhemos</h2>
+  <ul>
+    <li><strong>O teu número de telemóvel</strong>, mas <strong>só se subscreveres</strong> as mensagens. Quem só consulta a página nunca nos dá o número.</li>
+    <li><strong>Um identificador de visitante anónimo</strong>: um código aleatório (por exemplo, <code>3f9a1c…</code>) criado no teu telemóvel na primeira visita. Serve para contar quantas pessoas diferentes usaram a página. Não tem o teu nome nem nada que te identifique.</li>
+    <li><strong>Um código de subscritor</strong> (por exemplo, S007), se subscreveres. Vai nos links das mensagens para sabermos se as mensagens são úteis.</li>
+    <li><strong>Acessos</strong>: quando abres a página (data e hora) e por onde chegaste (mensagem da manhã, da tarde, link de divulgação ou diretamente).</li>
+    <li><strong>Cliques</strong>: as categorias que escolhes, se vês os eventos de hoje ou de amanhã, quando carregas em "Vou", "Ver no mapa", "Mais informação" ou "Comprar bilhete", e se viste o convite para subscrever.</li>
+  </ul>
+  <p><strong>O número de telemóvel fica guardado à parte</strong> e nunca é juntado aos registos de acessos e cliques: esses só têm o código.</p>
+  <p>No teu próprio telemóvel (no armazenamento do navegador) ficam o identificador anónimo, o código de subscritor e os eventos que marcaste com "Vou", para a página se lembrar deles. <strong>Não usamos cookies de terceiros, Google Analytics nem ferramentas de publicidade.</strong></p>
+
+  <h2>O que fazemos com o teu número</h2>
+  <ul>
+    <li>Usamo-lo <strong>só para te enviar as mensagens</strong> do MicroEventos (no máximo duas por dia, de manhã e ao fim da tarde) e, se marcares "Vou" num evento, eventualmente uma pergunta curta no dia seguinte sobre se foste.</li>
+    <li><strong>Nunca o partilhamos</strong> com ninguém, nunca o vendemos e nunca o usamos para outra coisa.</li>
+    <li>Só o grupo do projeto tem acesso a ele.</li>
+  </ul>
+  <p>Subscreves porque dás o teu consentimento (a caixa que marcas antes de subscrever). Podes retirá-lo quando quiseres.</p>
+
+  <h2>Como sair</h2>
+  <p>Responde <strong>SAIR</strong> a qualquer mensagem. Deixamos de te enviar mensagens, sem perguntas. Também podes escrever-nos para o email abaixo.</p>
+
+  <h2>Como pedir para apagar os teus dados</h2>
+  <p>Escreve para <a class="js-email" href="mailto:[EMAIL DO GRUPO]">[EMAIL DO GRUPO]</a> a pedir que apaguemos os teus dados (se subscreveste, indica o número). Apagamos o teu número e tudo o que esteja associado ao teu código, e confirmamos-te por resposta. Não precisas de dar justificação.</p>
+  <p>Para apagar o que está guardado no teu telemóvel, basta limpar os dados de navegação deste site.</p>
+
+  <h2>Durante quanto tempo</h2>
+  <p>Os dados só são usados durante o teste e para o relatório do projeto. <strong>Até <span class="js-data">[DATA]</span>, todos os dados são apagados ou anonimizados</strong>: os números de telemóvel são apagados e os registos ficam sem qualquer ligação a pessoas.</p>
+
+  <h2>Onde ficam os dados</h2>
+  <ul>
+    <li><strong>Google (Folhas de Cálculo e Apps Script)</strong>: os acessos, os cliques e a lista de subscritores ficam numa folha de cálculo privada do grupo, na conta Google do projeto.</li>
+    <li><strong>WhatsApp</strong>: as mensagens são enviadas por WhatsApp, por isso o WhatsApp trata o teu número segundo as regras dele, como em qualquer conversa.</li>
+    <li><strong>Google Fonts e alojamento da página</strong>: para mostrar a página e as letras, o teu navegador liga-se ao servidor onde a página está alojada e aos servidores do Google Fonts, que recebem o endereço técnico (IP) da ligação, como acontece em qualquer site. Não lhes enviamos nenhum dado teu.</li>
+  </ul>
+
+  <h2>Os teus direitos</h2>
+  <p>Ao abrigo do RGPD, podes pedir para ver, corrigir ou apagar os teus dados e retirar o consentimento a qualquer momento. Basta escreveres-nos. Se achares que não tratámos bem os teus dados, podes também apresentar queixa à <a href="https://www.cnpd.pt" rel="noopener">Comissão Nacional de Proteção de Dados (CNPD)</a>.</p>
+
+  <h2>Contacto</h2>
+  <p>Para qualquer dúvida ou pedido: <a class="js-email" href="mailto:[rodrigoabreu.s18@gmail.com]">rodrigoabreu.s18@gmail.com</a>.</p>
+
+  <a class="voltar" href="index.html">← Voltar aos eventos</a>
+</main>
+
+<script>
+  (function () {
+    var email = PRIVACIDADE.EMAIL_GRUPO, data = PRIVACIDADE.DATA_APAGAR;
+    Array.prototype.forEach.call(document.querySelectorAll('.js-email'), function (a) {
+      a.textContent = email;
+      a.href = 'mailto:' + email;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.js-data'), function (s) { s.textContent = data; });
+  })();
+</script>
+</body>
+</html>
